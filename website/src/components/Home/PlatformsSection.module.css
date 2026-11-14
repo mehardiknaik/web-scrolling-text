@@ -58,7 +58,7 @@
 
 .platformsSection>* {
     position: relative;
-    z-index: 1;
+    /* z-index: 1; */
 }
 
 .sectionTitle {
@@ -158,7 +158,7 @@
 
 .vsCodeWindow {
     border-radius: 10px;
-    overflow: hidden;
+    /* overflow: hidden; */
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     background: #1e1e1e;
     max-width: 100%;
@@ -243,13 +243,9 @@
 
 .codeExampleContainer {
     position: relative;
-    min-height: 470px;
-    background: #1e1e1e;
-    overflow-x: auto;
-    overflow-y: hidden;
     max-width: 100%;
     box-sizing: border-box;
-    overflow: auto;
+    overflow: visible;
 }
 
 .codeExample {
@@ -260,6 +256,9 @@
     opacity: 0;
     transition: opacity 0.4s ease-in-out;
     pointer-events: none;
+    --ifm-pre-border-radius: 0px;
+    max-height: calc(100vh - 200px);
+    overflow: scroll;
 }
 
 .codeExampleActive {

@@ -1,6 +1,7 @@
 import React from "react";
 import Heading from "@theme/Heading";
 import styles from "./PlatformsSection.module.css";
+import { Highlight, themes } from 'prism-react-renderer';
 
 export default function PlatformsSection() {
     const [activePlatform, setActivePlatform] = React.useState<number>(0);
@@ -212,9 +213,7 @@ export class AppComponent {
                                             {/* Code Editor Area */}
                                             <div className={styles.codeExampleContainer}>
                                                 <div className={styles.codeExample}>
-                                                    <pre className={styles.codeBlock}>
-                                                        <code>{platform.code}</code>
-                                                    </pre>
+                                                    <CustomCodeBlock language={languageType[platform.name] ?? "html"} code={platform.code} />
                                                 </div>
                                             </div>
                                         </div>
@@ -270,9 +269,7 @@ export class AppComponent {
                                             className={`${styles.codeExample} ${activePlatform === index ? styles.codeExampleActive : ""
                                                 }`}
                                         >
-                                            <pre className={styles.codeBlock}>
-                                                <code>{platform.code}</code>
-                                            </pre>
+                                            <CustomCodeBlock language={languageType[platform.name] ?? "html"} code={platform.code} />
                                         </div>
                                     ))}
                                 </div>
@@ -283,4 +280,36 @@ export class AppComponent {
             </div>
         </section>
     );
+}
+
+
+
+
+function CustomCodeBlock({ code, language }) {
+    return (
+        <Highlight
+            theme={themes.vsDark}
+            code={code}
+            language={language}
+        >
+            {({ className, style, tokens, getLineProps, getTokenProps }) => (
+                <pre className={className} style={style}>
+                    {tokens.map((line, i) => (
+                        <div key={i} {...getLineProps({ line })}>
+                            {line.map((token, key) => (
+                                <span key={key} {...getTokenProps({ token })} />
+                            ))}
+                        </div>
+                    ))}
+                </pre>
+            )}
+        </Highlight>
+    );
+}
+
+enum languageType {
+    React = "jsx",
+    "Vanilla JS" = "javascript",
+    Angular = "typescript",
+    "Web Component" = "html"
 }
