@@ -126,7 +126,7 @@ const LinkComp = memo(() => {
                     backgroundOpacity={0.1}
                     style={{ cursor: "pointer" }}
                     //@ts-ignore
-                    onClick={() => { history.push('/docs/intro') }}
+                    onClick={() => { history.push('docs/intro') }}
 
                 >
                     Get Started ⏱️
@@ -167,7 +167,7 @@ const LinkComp = memo(() => {
                     sparkle
                     clickPulse
                     theme="dark"
-                    onClick={() => history.push('/playground')}
+                    onClick={() => history.push('playground')}
                 >
                     Try Playground 🎮
                 </StarBorder>
