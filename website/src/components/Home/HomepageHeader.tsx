@@ -6,6 +6,10 @@ import ScrollingText from "web-scrolling-text/react";
 import fade from "web-scrolling-text/animation/cinematic";
 import styles from "./HomepageHeader.module.css";
 import { motion } from "motion/react";
+import StarBorder from "../Common/StarBorder";
+import { useHistory } from '@docusaurus/router';
+import Magnet from "../Common/Magnet";
+import GlassSurface from "../Common/GlassSurface";
 
 const AnimatedBackground = React.lazy(() => import(/* webpackChunkName: "animated-background" */"@site/src/components/AnimatedBackground"));
 
@@ -98,8 +102,10 @@ export default function HomepageHeader() {
 }
 
 const LinkComp = memo(() => {
-    return (<div className={styles.buttons}>
-        <AnimatedLinkComp initial={{ opacity: 0, x: -200 }}
+    const history = useHistory();
+    return (
+        <div className={styles.buttons}>
+            {/* <AnimatedLinkComp initial={{ opacity: 0, x: -200 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{
                 duration: 0.5,
@@ -109,21 +115,77 @@ const LinkComp = memo(() => {
             className={clsx("button button--lg", styles.animatedBorderButton)}
             to="/docs/intro">
             Get Started - 5min ⏱️
-        </AnimatedLinkComp>
-        <AnimateLink
-            initial={{ opacity: 0, x: 200 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-                duration: 0.5,
-                delay: 0.7,
-                type: "spring"
-            }}
-            className={clsx("button button--secondary button--lg")}
-            to="/playground"
-        >
-            Try Playground 🎮
-        </AnimateLink>
-    </div>)
+        </AnimatedLinkComp> */}
+            <Magnet padding={100} magnetStrength={5}>
+                <GlassSurface
+                    width={180}
+                    height={48}
+                    borderRadius={10}
+                    distortionScale={-180}
+                    displace={0.5}
+                    backgroundOpacity={0.1}
+                    style={{ cursor: "pointer" }}
+                    //@ts-ignore
+                    onClick={() => { history.push('/docs/intro') }}
+
+                >
+                    Get Started ⏱️
+                </GlassSurface>
+            </Magnet>
+            {/* <Magnet padding={100} magnetStrength={5}>
+                <StarBorder
+                    color="#ffffff"
+                    trailColor="#ffffff"
+                    duration={4}
+                    direction="clockwise"
+                    stars={1}
+                    trailLength={0.3}
+                    thickness={1}
+                    radius={12}
+                    glow={0.6}
+                    hover="lap"
+                    sparkle
+                    clickPulse
+                    theme="dark"
+                    onClick={() => { history.push('/docs/intro') }}
+                >
+                    Get Started ⏱️
+                </StarBorder>
+            </Magnet> */}
+            <Magnet padding={100} magnetStrength={5}>
+                <StarBorder
+                    color="#ffffff"
+                    trailColor="#ffffff"
+                    duration={4}
+                    direction="clockwise"
+                    stars={1}
+                    trailLength={0.3}
+                    thickness={1}
+                    radius={12}
+                    glow={0.6}
+                    hover="lap"
+                    sparkle
+                    clickPulse
+                    theme="dark"
+                    onClick={() => history.push('/playground')}
+                >
+                    Try Playground 🎮
+                </StarBorder>
+            </Magnet>
+            {/* <AnimateLink
+                initial={{ opacity: 0, x: 200 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                    duration: 0.5,
+                    delay: 0.7,
+                    type: "spring"
+                }}
+                className={clsx("button button--secondary button--lg")}
+                to="/playground"
+            >
+                Try Playground 🎮
+            </AnimateLink> */}
+        </div>)
 })
 
 const AnimatedLinkComp = (props: React.ComponentProps<typeof AnimateLink>) => {
