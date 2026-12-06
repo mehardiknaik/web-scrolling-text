@@ -2,7 +2,7 @@
 
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, useRef, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import './GlassSurface.css';
+import styles from './GlassSurface.module.css';
 
 export type GlassSurfaceChannel = 'R' | 'G' | 'B';
 
@@ -826,10 +826,10 @@ const GlassSurface = ({
     return (
         <div
             ref={containerRef}
-            className={`glass-surface ${webgl ? 'glass-surface--webgl' : refractive ? 'glass-surface--svg' : 'glass-surface--fallback'} ${className}`}
+            className={`${styles["glass-surface"]} ${webgl ? styles['glass-surface--webgl'] : refractive ? styles['glass-surface--svg'] : styles['glass-surface--fallback']} ${className}`}
             style={containerStyle}
         >
-            <svg className="glass-surface__filter" xmlns="http://www.w3.org/2000/svg">
+            <svg className={styles["glass-surface__filter"]} xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <filter id={filterId} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
                         <feImage ref={feImageRef} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
@@ -880,28 +880,28 @@ const GlassSurface = ({
                 </defs>
             </svg>
 
-            {webgl && <canvas ref={canvasRef} className="glass-surface__canvas" aria-hidden="true" />}
+            {webgl && <canvas ref={canvasRef} className={styles["glass-surface__canvas"]} aria-hidden="true" />}
             {webgl && (
-                <span className="glass-surface__frame" aria-hidden="true" style={outline ? { boxShadow: 'none' } : undefined} />
+                <span className={styles["glass-surface__frame"]} aria-hidden="true" style={outline ? { boxShadow: 'none' } : undefined} />
             )}
-            {frosted && <span className="glass-surface__sheen" aria-hidden="true" />}
-            {frosted && !outline && <span className="glass-surface__rim" aria-hidden="true" />}
+            {frosted && <span className={styles["glass-surface__sheen"]} aria-hidden="true" />}
+            {frosted && !outline && <span className={styles["glass-surface__rim"]} aria-hidden="true" />}
             {outline && (
                 <span
-                    className="glass-surface__glow"
+                    className={styles["glass-surface__glow"]}
                     aria-hidden="true"
                     style={{ WebkitMaskImage: `url(${outline.glow})`, maskImage: `url(${outline.glow})` }}
                 />
             )}
             {outline && (
                 <span
-                    className="glass-surface__line"
+                    className={styles["glass-surface__line"]}
                     aria-hidden="true"
                     style={{ WebkitMaskImage: `url(${outline.line})`, maskImage: `url(${outline.line})` }}
                 />
             )}
 
-            <div className="glass-surface__content" {...rest}>{children}</div>
+            <div className={styles["glass-surface__content"]} {...rest}>{children}</div>
         </div>
     );
 };
