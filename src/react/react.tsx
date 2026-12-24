@@ -96,8 +96,8 @@ const ScrollingText: React.FC<ScrollingTextProps> = ({
   }, [JSON.stringify(options), JSON.stringify(contextOptions)]);
   return (
     <div ref={divRef}>
-      <div className="scroll-wrapper">
-        <div className="scroll-text">
+      <div className="crolling-text-wrapper">
+        <div className="crolling-text-text">
           {React.Children.toArray(children)?.[0]}
         </div>
       </div>
